@@ -1,9 +1,14 @@
 ﻿package com.wordforsure.kingscouncil
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
+import android.speech.RecognizerIntent
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -14,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,10 +27,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme()) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
+                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     CouncilScreen()
                 }
             }
@@ -40,34 +43,31 @@ fun CouncilScreen() {
     var roster by remember { mutableStateOf<List<Counselor>>(emptyList()) }
     var selectedSeats by remember { mutableStateOf(setOf("lincoln", "aurelius", "machiavelli")) }
     var chiefId by remember { mutableStateOf("christ") }
+    var chiefMenuOpen by remember { mutableStateOf(false) }
+    var bridgeMode by remember { mutableStateOf(false) }
     var useWeb by remember { mutableStateOf(false) }
     var plea by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     var statusMsg by remember { mutableStateOf("Tap Sync to connect") }
     val transcript = remember { mutableStateListOf<CouncilTurn>() }
 
+    val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        if (res.resultCode == Activity.RESULT_OK) {
+            val spoken = res.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!spoken.isNullOrBlank()) plea = spoken
+        }
+    }
+
     Column(
-        Modifier
-            .fillMaxSize()
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding()
-            .padding(14.dp)
+        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(14.dp)
     ) {
-        Text("King's Council", style = MaterialTheme.typography.headlineSmall)
-        Spacer(Modifier.height(8.dp))
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            OutlinedTextField(
-                value = serverUrl,
-                onValueChange = { serverUrl = it },
-                label = { Text("Server URL") },
-                modifier = Modifier.weight(1f),
-                singleLine = true
-            )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text(if (bridgeMode) "Starship Bridge" else "King's Council", style = MaterialTheme.typography.headlineSmall)
+            FilterChip(selected = bridgeMode, onClick = { bridgeMode = !bridgeMode }, label = { Text(if (bridgeMode) "Bridge" else "Council") })
+        }
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(value = serverUrl, onValueChange = { serverUrl = it }, label = { Text("Server URL") }, modifier = Modifier.weight(1f), singleLine = true)
             Button(onClick = {
                 scope.launch {
                     statusMsg = "Connecting..."
@@ -78,11 +78,11 @@ fun CouncilScreen() {
             }) { Text("Sync") }
         }
         Text(statusMsg, style = MaterialTheme.typography.labelSmall)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
 
-        Text("Council Seats (Tap to toggle / unlock):", style = MaterialTheme.typography.labelMedium)
+        Text(if (bridgeMode) "Senior Staff Seats:" else "Council Seats (Tap to toggle / unlock):", style = MaterialTheme.typography.labelMedium)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            items(roster.filter { it.id != "christ" }) { c ->
+            items(roster) { c ->
                 val active = c.id in selectedSeats
                 FilterChip(
                     selected = active && c.unlocked,
@@ -101,13 +101,18 @@ fun CouncilScreen() {
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            FilterChip(selected = useWeb, onClick = { useWeb = !useWeb }, label = { Text("Live Web Search") })
-            FilterChip(
-                selected = chiefId == "christ",
-                onClick = { chiefId = if (chiefId == "christ") "" else "christ" },
-                label = { Text("Chief: ${chiefId.ifEmpty { "None" }}") }
-            )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            FilterChip(selected = useWeb, onClick = { useWeb = !useWeb }, label = { Text("Live Web") })
+            Box {
+                val chiefLabel = roster.find { it.id == chiefId }?.name ?: chiefId.ifEmpty { "None" }
+                FilterChip(selected = chiefId.isNotEmpty(), onClick = { chiefMenuOpen = true }, label = { Text("Chief: $chiefLabel") })
+                DropdownMenu(expanded = chiefMenuOpen, onDismissRequest = { chiefMenuOpen = false }) {
+                    DropdownMenuItem(text = { Text("None (No Chief)") }, onClick = { chiefId = ""; chiefMenuOpen = false })
+                    roster.filter { it.unlocked }.forEach { c ->
+                        DropdownMenuItem(text = { Text(c.name) }, onClick = { chiefId = c.id; chiefMenuOpen = false })
+                    }
+                }
+            }
         }
 
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -124,17 +129,21 @@ fun CouncilScreen() {
             }
         }
 
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
                 value = plea,
                 onValueChange = { plea = it },
-                placeholder = { Text("Plead your case to the council...") },
+                placeholder = { Text(if (bridgeMode) "Captain's orders or dilemma..." else "Plead your case...") },
                 modifier = Modifier.weight(1f)
             )
+            OutlinedButton(onClick = {
+                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
+                    putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to your council")
+                }
+                runCatching { voiceLauncher.launch(intent) }
+            }) { Text("Mic") }
             Button(
                 enabled = !loading && plea.isNotBlank() && selectedSeats.isNotEmpty(),
                 onClick = {
@@ -145,11 +154,8 @@ fun CouncilScreen() {
                     scope.launch {
                         runCatching {
                             CouncilApi.askCouncil(serverUrl.trim(), q, selectedSeats.toList(), chiefId, useWeb, "android-1")
-                        }.onSuccess { turns ->
-                            transcript.addAll(turns)
-                        }.onFailure { err ->
-                            transcript.add(CouncilTurn("System Error", err.message ?: "Failed"))
-                        }
+                        }.onSuccess { turns -> transcript.addAll(turns) }
+                         .onFailure { err -> transcript.add(CouncilTurn("System Error", err.message ?: "Failed")) }
                         loading = false
                     }
                 }
