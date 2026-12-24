@@ -1,0 +1,123 @@
+﻿from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importer import import_corpus
+from sessions import get_history, save_turn
+from tools import add_goal, list_goals, format_goals_context, ddg_live_search
+import json, math, pathlib, sqlite3, traceback, urllib.request
+
+OLLAMA_URL = 'http://127.0.0.1:11434'
+COUNSELORS_PATH = pathlib.Path('backend/counselors.json')
+USER_NAME = 'Scotty'
+CHIEF_PROMPT = (
+    f"You are Jesus Christ, Son of the Most High God, serving as Chief of Staff and final arbiter over this council for {USER_NAME}. "
+    "Weigh the preceding counselors' arguments with grace, truth, discernment, and authority grounded in Scripture. "
+    "Affirm what aligns with righteousness and wisdom, gently correct worldly pride or error, and deliver a clear, practical final verdict addressed to Scotty. "
+    "STRICT RULE: Never address or refer to anyone other than God the Father as 'King'."
+)
+
+def ollama_post(endpoint: str, payload: dict) -> dict:
+    req = urllib.request.Request(f'{OLLAMA_URL}{endpoint}', data=json.dumps(payload).encode('utf-8'), headers={'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        return json.loads(resp.read().decode('utf-8'))
+
+def retrieve(db_path: str, q_vec: list[float], k: int = 2) -> list[str]:
+    p = pathlib.Path(db_path)
+    if not p.exists():
+        return []
+    conn = sqlite3.connect(p)
+    rows = conn.execute('SELECT text, embedding FROM chunks').fetchall()
+    conn.close()
+    na = math.sqrt(sum(x * x for x in q_vec))
+    scored = []
+    for txt, emb in rows:
+        vec = json.loads(emb)
+        nb = math.sqrt(sum(y * y for y in vec))
+        sim = sum(x * y for x, y in zip(q_vec, vec)) / (na * nb) if na and nb else 0.0
+        scored.append((sim, txt))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [txt for _, txt in scored[:k]]
+
+class CouncilHandler(BaseHTTPRequestHandler):
+    def _send(self, status: int, data: dict | list):
+        body = json.dumps(data, indent=2).encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == '/counselors':
+            self._send(200, json.loads(COUNSELORS_PATH.read_text(encoding='utf-8-sig')))
+        elif self.path == '/goals':
+            self._send(200, list_goals())
+        else:
+            self._send(404, {'error': 'Not found'})
+
+    def do_POST(self):
+        try:
+            length = int(self.headers.get('Content-Length', 0))
+            payload = json.loads(self.rfile.read(length).decode('utf-8-sig')) if length else {}
+            if self.path == '/corpus/import':
+                res = import_corpus(COUNSELORS_PATH, payload)
+                self._send(res['status'], res['body'])
+            elif self.path == '/goals':
+                updated = add_goal(payload.get('category', 'General'), payload.get('note', ''))
+                self._send(200, updated)
+            elif self.path == '/unlock':
+                counselors = json.loads(COUNSELORS_PATH.read_text(encoding='utf-8-sig'))
+                for c in counselors:
+                    if c['id'] == payload.get('id'):
+                        c['unlocked'] = True
+                COUNSELORS_PATH.write_text(json.dumps(counselors, indent=2), encoding='utf-8')
+                self._send(200, counselors)
+            elif self.path == '/council/ask':
+                q = payload.get('question', '')
+                seats = payload.get('seats', [])
+                model = payload.get('model', 'qwen3.5:4b')
+                sid = payload.get('session_id', 'default')
+                user_name = payload.get('user_name', USER_NAME)
+                use_web = bool(payload.get('web_search', False))
+
+                goals_ctx = format_goals_context()
+                web_ctx = ddg_live_search(q) if use_web else ''
+                past_thread = get_history(sid)
+                save_turn(sid, 'user', user_name, q)
+
+                cmap = {c['id']: c for c in json.loads(COUNSELORS_PATH.read_text(encoding='utf-8-sig'))}
+                q_vec = ollama_post('/api/embeddings', {'model': 'nomic-embed-text', 'prompt': q})['embedding']
+                active = [cmap[s] for s in seats if s in cmap and cmap[s].get('unlocked')]
+                roster = '\n'.join(f"- {c['name']} ({c['era']}, {c.get('pronouns', 'he/him')}, address as {c.get('address_as', c['name'])})" for c in active)
+                responses, history = [], ''
+                for c in active:
+                    cites = retrieve(c['db_path'], q_vec)
+                    prompt = (
+                        f"You are {c['name']}. You are advising {user_name} (the person seeking counsel).\n"
+                        f"Other counselors seated at this table:\n{roster}\n\n"
+                        f"{user_name}'s active goals & constraints:\n{goals_ctx or 'None listed.'}\n\n"
+                        f"Live web context:\n{web_ctx or 'Not requested.'}\n\n"
+                        f"Relevant excerpts from your own writings:\n{cites}\n\n"
+                        f"Prior conversation history:\n{past_thread or 'New session.'}\n\n"
+                        f"Current round so far:\n{history or 'You speak first.'}\n\n"
+                        f"{user_name}'s plea/question: {q}\n\n"
+                        f"Respond directly to {user_name} in character (3-5 sentences). Do NOT start your message with your own name, and do NOT confuse {user_name} with the other counselors."
+                    )
+                    reply = ollama_post('/api/generate', {'model': model, 'system': c['system_prompt'], 'prompt': prompt, 'stream': False, 'think': False}).get('response', '').strip()
+                    responses.append({'id': c['id'], 'name': c['name'], 'reply': reply, 'citations': cites})
+                    save_turn(sid, 'assistant', c.get('address_as', c['name']), reply)
+                    history += f"{c.get('address_as', c['name'])}: {reply}\n\n"
+
+                chief = None
+                if payload.get('include_chief', True):
+                    ccites = retrieve('backend/data/christ.db', q_vec)
+                    cprompt = f"Counselors:\n{roster}\n\n{user_name}'s goals:\n{goals_ctx}\n\nScripture:\n{ccites}\n\nDeliberation:\n{history}\n{user_name}'s plea: {q}\n\nAddress {user_name} directly and weigh their counsel against Scripture in 4-6 sentences. Never address anyone other than God the Father as 'King'."
+                    creply = ollama_post('/api/generate', {'model': model, 'system': CHIEF_PROMPT, 'prompt': cprompt, 'stream': False, 'think': False}).get('response', '').strip()
+                    chief = {'id': 'christ', 'name': 'Jesus Christ (Chief of Staff)', 'reply': creply, 'citations': ccites}
+                    save_turn(sid, 'assistant', 'Jesus Christ (Chief of Staff)', creply)
+                self._send(200, {'session_id': sid, 'web_context': web_ctx, 'responses': responses, 'chief_of_staff': chief})
+            else:
+                self._send_json(404, {'error': 'Not found'})
+        except Exception as e:
+            traceback.print_exc()
+            self._send(500, {'error': str(e)})
+
+ThreadingHTTPServer(('0.0.0.0', 8080), CouncilHandler).serve_forever()
