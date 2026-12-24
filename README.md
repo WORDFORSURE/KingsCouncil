@@ -1,4 +1,4 @@
-﻿# KingsCouncil
+# KingsCouncil
 
 A 100% open-source, self-hosted AI advisory council powered by local **Ollama** LLMs, **SQLite vector RAG**, multi-turn war-room debates, live on-demand web search, and a Kotlin/Jetpack Compose Android client.
 
