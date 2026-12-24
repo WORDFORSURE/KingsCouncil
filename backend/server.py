@@ -7,12 +7,6 @@ import json, math, pathlib, sqlite3, traceback, urllib.request
 OLLAMA_URL = 'http://127.0.0.1:11434'
 COUNSELORS_PATH = pathlib.Path('backend/counselors.json')
 USER_NAME = 'Scotty'
-CHIEF_PROMPT = (
-    f"You are Jesus Christ, Son of the Most High God, serving as Chief of Staff and final arbiter over this council for {USER_NAME}. "
-    "Weigh the preceding counselors' arguments with grace, truth, discernment, and authority grounded in Scripture. "
-    "Affirm what aligns with righteousness and wisdom, gently correct worldly pride or error, and deliver a clear, practical final verdict addressed to Scotty. "
-    "STRICT RULE: Never address or refer to anyone other than God the Father as 'King'."
-)
 
 def ollama_post(endpoint: str, payload: dict) -> dict:
     req = urllib.request.Request(f'{OLLAMA_URL}{endpoint}', data=json.dumps(payload).encode('utf-8'), headers={'Content-Type': 'application/json'})
@@ -77,6 +71,7 @@ class CouncilHandler(BaseHTTPRequestHandler):
                 sid = payload.get('session_id', 'default')
                 user_name = payload.get('user_name', USER_NAME)
                 use_web = bool(payload.get('web_search', False))
+                chief_id = payload.get('chief_id', 'christ')
 
                 goals_ctx = format_goals_context()
                 web_ctx = ddg_live_search(q) if use_web else ''
@@ -107,12 +102,20 @@ class CouncilHandler(BaseHTTPRequestHandler):
                     history += f"{c.get('address_as', c['name'])}: {reply}\n\n"
 
                 chief = None
-                if payload.get('include_chief', True):
-                    ccites = retrieve('backend/data/christ.db', q_vec)
-                    cprompt = f"Counselors:\n{roster}\n\n{user_name}'s goals:\n{goals_ctx}\n\nScripture:\n{ccites}\n\nDeliberation:\n{history}\n{user_name}'s plea: {q}\n\nAddress {user_name} directly and weigh their counsel against Scripture in 4-6 sentences. Never address anyone other than God the Father as 'King'."
-                    creply = ollama_post('/api/generate', {'model': model, 'system': CHIEF_PROMPT, 'prompt': cprompt, 'stream': False, 'think': False}).get('response', '').strip()
-                    chief = {'id': 'christ', 'name': 'Jesus Christ (Chief of Staff)', 'reply': creply, 'citations': ccites}
-                    save_turn(sid, 'assistant', 'Jesus Christ (Chief of Staff)', creply)
+                if payload.get('include_chief', True) and chief_id in cmap and cmap[chief_id].get('unlocked'):
+                    cc = cmap[chief_id]
+                    ccites = retrieve(cc['db_path'], q_vec)
+                    king_rule = " Never address anyone other than God the Father as 'King'." if chief_id == 'christ' else ''
+                    cprompt = (
+                        f"You are {cc['name']}, serving as Chief of Staff and final arbiter for {user_name}.\n"
+                        f"Counselors present:\n{roster}\n\n{user_name}'s goals:\n{goals_ctx or 'None listed.'}\n\n"
+                        f"Your writings:\n{ccites}\n\nDeliberation:\n{history}\n{user_name}'s plea: {q}\n\n"
+                        f"Address {user_name} directly, weigh the preceding counselors' arguments against your principles, and give a clear final verdict in 4-6 sentences.{king_rule}"
+                    )
+                    creply = ollama_post('/api/generate', {'model': model, 'system': cc['system_prompt'], 'prompt': cprompt, 'stream': False, 'think': False}).get('response', '').strip()
+                    chief = {'id': cc['id'], 'name': f"{cc['name']} (Chief of Staff)", 'reply': creply, 'citations': ccites}
+                    save_turn(sid, 'assistant', f"{cc['name']} (Chief of Staff)", creply)
+
                 self._send(200, {'session_id': sid, 'web_context': web_ctx, 'responses': responses, 'chief_of_staff': chief})
             else:
                 self._send_json(404, {'error': 'Not found'})
