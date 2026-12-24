@@ -4,6 +4,15 @@ A 100% open-source, self-hosted AI advisory council powered by local **Ollama** 
 
 Convene individual advisors, mix-and-match historical and literary figures, plead your case across multi-turn conversations, and receive a final synthesis from your chosen Chief of Staff—all running locally on your own hardware with zero recurring API fees.
 
+## Mission Statement
+**KingsCouncil** exists to make thoughtful, multi-perspective AI counsel **100% open-source, self-hosted, and free of recurring subscriptions**. Instead of relying on a single corporate model locked behind monthly paywalls, users own their hardware, their data, and their advisory table?convening voices from history, scripture, and literature grounded in their actual writings.
+
+### Where Contributors Can Help
+- **Voice & Audio:** Local Text-to-Speech integration (Piper / Kokoro) for distinct counselor voices and hands-free Android voice input.
+- **Avatars & Animation:** Open-source Blender + lip-sync pipelines for animated counselor portraits on Android.
+- **Expanded Corpora:** Public-domain book parsers, historical speeches, and custom counselor packs.
+- **Android Polish:** Runtime permissions, Google Play Billing / unlock flows, and Tailscale remote connectivity.
+
 ## Features
 - **Mix-and-Match Council Roster:** Consult counselors 1-on-1 or assemble a multi-seat war room (Abraham Lincoln, Niccolò Machiavelli, Marcus Aurelius, Winston Churchill, Moses, Paul the Apostle, Noah, Gandalf, Aragorn, Tom Bombadil, Elon Musk, plus custom user-imported figures).
 - **Configurable Chief of Staff (`chief_id`):** Conclude council deliberations with a final synthesis from Jesus Christ (default) or choose any unlocked counselor from your roster as your Chief of Staff.
