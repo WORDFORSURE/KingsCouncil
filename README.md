@@ -35,7 +35,7 @@ Convene individual advisors, mix-and-match historical and literary figures, plea
    ```powershell
    python backend/gutenberg.py
    ```
-4. **Launch the Android app:** Open `android/` in Android Studio and run on an emulator (`http://10.0.2.2` + `:8080`) or physical device over Wi-Fi/Tailscale.
+4. **Launch the Android app:** Open `android/` in Android Studio and run on an emulator (`http://10.0.2.2:8080`) or physical device over Wi-Fi/Tailscale.
 
 ## License
 MIT
