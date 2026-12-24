@@ -158,6 +158,7 @@ fun CouncilScreen() {
                 },
                 label = { Text(if (autoSpeak) "Voice: On" else "Voice: Off") }
             )
+            AssistChip(onClick = { tts?.stop() }, label = { Text("Stop") })
             val chiefLabel = roster.find { it.id == chiefId }?.name ?: chiefId.ifEmpty { "None" }
             FilterChip(selected = chiefId.isNotEmpty(), onClick = { showChiefDialog = true }, label = { Text("Chief: $chiefLabel") })
         }

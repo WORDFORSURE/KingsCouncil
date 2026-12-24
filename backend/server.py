@@ -1,4 +1,4 @@
-﻿from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importer import import_corpus
 from sessions import get_history, save_turn
 from tools import add_goal, list_goals, format_goals_context, ddg_live_search
@@ -88,7 +88,7 @@ class CouncilHandler(BaseHTTPRequestHandler):
                     prompt = (
                         f"You are {c['name']}. You are advising {user_name} (the person seeking counsel).\n"
                         f"Other counselors seated at this table:\n{roster}\n\n"
-                        f"{user_name}'s active goals & constraints:\n{goals_ctx or 'None listed.'}\n\n"
+                        f"Background context about {user_name} (ONLY mention if directly relevant to the question?do NOT force hardware/GPU details into unrelated topics):\n{goals_ctx or 'None.'}\n\n"
                         f"Live web context:\n{web_ctx or 'Not requested.'}\n\n"
                         f"Relevant excerpts from your own writings:\n{cites}\n\n"
                         f"Prior conversation history:\n{past_thread or 'New session.'}\n\n"
