@@ -1,4 +1,4 @@
-﻿package com.wordforsure.kingscouncil
+package com.wordforsure.kingscouncil
 
 import android.Manifest
 import android.app.Activity
@@ -68,7 +68,7 @@ fun CouncilScreen() {
                 ttsReady = true
             }
         }
-        onDispose { engine?.stop(); engine?.shutdown() }
+        onDispose { engine.stop(); engine.shutdown() }
     }
 
     val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
@@ -120,6 +120,14 @@ fun CouncilScreen() {
         Spacer(Modifier.height(6.dp))
 
         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (selectedSeats.isNotEmpty()) {
+                item {
+                    AssistChip(
+                        onClick = { selectedSeats = emptySet() },
+                        label = { Text("Clear (${selectedSeats.size})") }
+                    )
+                }
+            }
             items(roster) { c ->
                 val active = c.id in selectedSeats
                 FilterChip(
