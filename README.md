@@ -11,6 +11,7 @@ Convene individual advisors, mix-and-match historical and literary figures, plea
 - **Multi-Turn Memory & Personal Goals:** Persists session history (`sessions.db`) and active user goals/constraints (`goals.db`) locally so counselors remember ongoing context across follow-ups.
 - **On-Demand Live Web Search:** Optional DuckDuckGo lookup grounds advice in current real-world facts without cloud API keys.
 - **Dynamic Corpus & Project Gutenberg Importer:** Add new characters or ingest full public-domain books into SQLite vector databases with one command.
+- **Android Companion App:** Native Kotlin + Jetpack Compose client with seat selection, counselor unlocking, live web toggle, and Chief of Staff synthesis cards.
 
 ## Architecture
 - `backend/server.py` — Zero-dependency Python HTTP API (`GET /counselors`, `GET/POST /goals`, `POST /unlock`, `POST /corpus/import`, `POST /council/ask`).
@@ -18,7 +19,7 @@ Convene individual advisors, mix-and-match historical and literary figures, plea
 - `backend/gutenberg.py` — Public-domain Project Gutenberg downloader and cleaner.
 - `backend/sessions.py` & `backend/tools.py` — Local SQLite conversation memory, goals store, and on-demand DuckDuckGo search.
 - `corpus/` — Source texts for indexing.
-- `android/` — Native Kotlin + Jetpack Compose Android client *(in progress)*.
+- `android/` — Native Kotlin + Jetpack Compose Android client.
 
 ## Quick Start (Windows / Local Ollama)
 1. **Install & start Ollama** with your preferred local models:
@@ -34,7 +35,7 @@ Convene individual advisors, mix-and-match historical and literary figures, plea
    ```powershell
    python backend/gutenberg.py
    ```
-4. **Convene the council:** Send a `POST` request to `http://127.0.0.1` + `:8080/council/ask` with your `question`, chosen `seats`, `chief_id`, and `session_id`.
+4. **Launch the Android app:** Open `android/` in Android Studio and run on an emulator (`http://10.0.2.2` + `:8080`) or physical device over Wi-Fi/Tailscale.
 
 ## License
 MIT

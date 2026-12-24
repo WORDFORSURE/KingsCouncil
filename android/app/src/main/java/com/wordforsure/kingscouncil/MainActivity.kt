@@ -3,12 +3,14 @@
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -16,37 +18,60 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { MaterialTheme(colorScheme = darkColorScheme()) { CouncilScreen() } }
+        enableEdgeToEdge()
+        setContent {
+            MaterialTheme(colorScheme = darkColorScheme()) {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    CouncilScreen()
+                }
+            }
+        }
     }
 }
 
 @Composable
 fun CouncilScreen() {
     val scope = rememberCoroutineScope()
-    var serverUrl by remember { mutableStateOf("http://10.0.2.2" + ":8080") }
+    val defaultUrl = "http://" + "10.0.2.2" + ":8080"
+    var serverUrl by remember { mutableStateOf(defaultUrl) }
     var roster by remember { mutableStateOf<List<Counselor>>(emptyList()) }
     var selectedSeats by remember { mutableStateOf(setOf("lincoln", "aurelius", "machiavelli")) }
     var chiefId by remember { mutableStateOf("christ") }
     var useWeb by remember { mutableStateOf(false) }
     var plea by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
-    var statusMsg by remember { mutableStateOf("Tap Sync Roster to connect") }
+    var statusMsg by remember { mutableStateOf("Tap Sync to connect") }
     val transcript = remember { mutableStateListOf<CouncilTurn>() }
 
-    Column(Modifier.fillMaxSize().padding(14.dp)) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .padding(14.dp)
+    ) {
         Text("King's Council", style = MaterialTheme.typography.headlineSmall)
-        Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Spacer(Modifier.height(8.dp))
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             OutlinedTextField(
                 value = serverUrl,
                 onValueChange = { serverUrl = it },
-                label = { Text("Server URL (10.0.2.2 = Emulator, or Tailscale IP)") },
+                label = { Text("Server URL") },
                 modifier = Modifier.weight(1f),
                 singleLine = true
             )
             Button(onClick = {
                 scope.launch {
-                    runCatching { CouncilApi.fetchCounselors(serverUrl) }
+                    statusMsg = "Connecting..."
+                    runCatching { CouncilApi.fetchCounselors(serverUrl.trim()) }
                         .onSuccess { roster = it; statusMsg = "Connected (${it.size} counselors)" }
                         .onFailure { statusMsg = "Error: ${it.message}" }
                 }
@@ -64,8 +89,8 @@ fun CouncilScreen() {
                     onClick = {
                         if (!c.unlocked) {
                             scope.launch {
-                                CouncilApi.unlock(serverUrl, c.id)
-                                roster = CouncilApi.fetchCounselors(serverUrl)
+                                CouncilApi.unlock(serverUrl.trim(), c.id)
+                                roster = CouncilApi.fetchCounselors(serverUrl.trim())
                             }
                         } else {
                             selectedSeats = if (active) selectedSeats - c.id else selectedSeats + c.id
@@ -99,7 +124,11 @@ fun CouncilScreen() {
             }
         }
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             OutlinedTextField(
                 value = plea,
                 onValueChange = { plea = it },
@@ -115,7 +144,7 @@ fun CouncilScreen() {
                     transcript.add(CouncilTurn("Scotty", q))
                     scope.launch {
                         runCatching {
-                            CouncilApi.askCouncil(serverUrl, q, selectedSeats.toList(), chiefId, useWeb, "android-1")
+                            CouncilApi.askCouncil(serverUrl.trim(), q, selectedSeats.toList(), chiefId, useWeb, "android-1")
                         }.onSuccess { turns ->
                             transcript.addAll(turns)
                         }.onFailure { err ->
