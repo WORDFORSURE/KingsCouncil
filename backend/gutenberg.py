@@ -1,10 +1,14 @@
-﻿import json, pathlib, re, ssl, sys, urllib.request
+﻿import json, pathlib, re, ssl, sys, urllib.error, urllib.request
 
 BOOKS = {
     'aurelius': ('2680', 'Meditations by Marcus Aurelius'),
     'machiavelli': ('1232', 'The Prince by Niccolo Machiavelli'),
     'lincoln': ('14721', 'Speeches and Letters of Abraham Lincoln'),
     'churchill': ('4943', 'The River War by Winston Churchill'),
+    'suntzu': ('132', 'The Art of War by Sun Tzu'),
+    'douglass': ('23', 'Narrative of the Life of Frederick Douglass'),
+    'socrates': ('1656', 'Apology by Plato (Socrates)'),
+    'gandhi': ('40461', 'Indian Home Rule by Mahatma Gandhi'),
 }
 
 def strip_gutenberg(text: str) -> str:
@@ -31,11 +35,14 @@ def fetch_and_import(cid: str, ebook_id: str, max_chunks: int = 80):
     payload = json.dumps({'id': cid, 'file_path': str(out_file), 'replace': True}).encode('utf-8')
     api_url = 'http://' + '127.0.0.1' + ':8080/corpus/import'
     api_req = urllib.request.Request(api_url, data=payload, headers={'Content-Type': 'application/json'})
-    with urllib.request.urlopen(api_req, timeout=300) as resp:
-        print(resp.read().decode('utf-8'))
+    try:
+        with urllib.request.urlopen(api_req, timeout=300) as resp:
+            print(resp.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        print(f'Server error {e.code}:', e.read().decode('utf-8', errors='ignore'))
 
 if __name__ == '__main__':
-    targets = sys.argv[1:] or list(BOOKS.keys())
+    targets = sys.argv[1:] or ['suntzu', 'douglass', 'socrates', 'gandhi']
     for cid in targets:
         if cid in BOOKS:
             fetch_and_import(cid, BOOKS[cid][0])
