@@ -7,3 +7,5 @@ backend/data/goals.db
 android/build/
 android/.idea/
 android/local.properties
+
+temp.txt
