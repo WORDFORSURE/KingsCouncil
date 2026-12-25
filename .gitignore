@@ -11,3 +11,7 @@ android/local.properties
 temp.txt
 
 temp.txt
+
+# Local Kokoro assets and generated audio
+backend/tts_models/
+backend/data/audio/

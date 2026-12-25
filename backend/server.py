@@ -1,5 +1,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importer import import_corpus
+from tts_component import KokoroSynthesizer
+import threading
 from sessions import get_history, save_turn
 from tools import add_goal, list_goals, format_goals_context, ddg_live_search
 import json, math, pathlib, sqlite3, traceback, urllib.request
@@ -30,6 +32,9 @@ def retrieve(db_path: str, q_vec: list[float], k: int = 2) -> list[str]:
     scored.sort(key=lambda x: x[0], reverse=True)
     return [txt for _, txt in scored[:k]]
 
+tts = KokoroSynthesizer()
+tts_lock = threading.Lock()
+
 class CouncilHandler(BaseHTTPRequestHandler):
     def _send(self, status: int, data: dict | list):
         body = json.dumps(data, indent=2).encode('utf-8')
@@ -50,8 +55,30 @@ class CouncilHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             length = int(self.headers.get('Content-Length', 0))
-            payload = json.loads(self.rfile.read(length).decode('utf-8-sig')) if length else {}
-            if self.path == '/corpus/import':
+            try:
+                payload = json.loads(self.rfile.read(length).decode('utf-8-sig')) if length else {}
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                self._send(400, {'error': 'Invalid JSON'})
+                return
+            if self.path == '/tts':
+                text = payload.get('text', '') if isinstance(payload, dict) else ''
+                if not isinstance(text, str) or not text.strip() or len(text) > 4000:
+                    self._send(400, {'error': 'Invalid text'})
+                    return
+
+                with tts_lock:
+                    tts.initialize()
+                    audio_path = tts.synthesize(text)
+                    audio = pathlib.Path(audio_path).read_bytes()
+
+                self.send_response(200)
+                self.send_header('Content-Type', 'audio/wav')
+                self.send_header('Content-Length', str(len(audio)))
+                self.end_headers()
+                self.wfile.write(audio)
+                return
+
+            elif self.path == '/corpus/import':
                 res = import_corpus(COUNSELORS_PATH, payload)
                 self._send(res['status'], res['body'])
             elif self.path == '/goals':
@@ -118,7 +145,7 @@ class CouncilHandler(BaseHTTPRequestHandler):
 
                 self._send(200, {'session_id': sid, 'web_context': web_ctx, 'responses': responses, 'chief_of_staff': chief})
             else:
-                self._send_json(404, {'error': 'Not found'})
+                self._send(404, {'error': 'Not found'})
         except Exception as e:
             traceback.print_exc()
             self._send(500, {'error': str(e)})
