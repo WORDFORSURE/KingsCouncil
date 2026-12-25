@@ -66,9 +66,23 @@ class CouncilHandler(BaseHTTPRequestHandler):
                     self._send(400, {'error': 'Invalid text'})
                     return
 
+                counselor_id = payload.get('counselor_id')
+                if 'counselor_id' in payload and (
+                    not isinstance(counselor_id, str) or not counselor_id.strip()
+                    or counselor_id == 'default'
+                ):
+                    self._send(400, {'error': 'Invalid counselor_id'})
+                    return
+
                 with tts_lock:
+                    profiles = tts.load_profiles()
+                    if counselor_id is not None and counselor_id not in profiles:
+                        self._send(400, {'error': 'Unknown counselor_id'})
+                        return
+                    profile = profiles[counselor_id or 'default']
                     tts.initialize()
-                    audio_path = tts.synthesize(text)
+                    audio_path = tts.synthesize(text, profile['voice_id'],
+                                                profile['language'], profile['speed'])
                     audio = pathlib.Path(audio_path).read_bytes()
 
                 self.send_response(200)

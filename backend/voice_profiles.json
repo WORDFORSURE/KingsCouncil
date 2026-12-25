@@ -1,0 +1,119 @@
+{
+  "profiles": {
+    "aragorn": {
+      "voice_id": "bm_daniel",
+      "language": "en-gb",
+      "speed": 0.85
+    },
+    "aurelius": {
+      "voice_id": "bm_george",
+      "language": "en-gb",
+      "speed": 0.8
+    },
+    "bombadil": {
+      "voice_id": "bm_fable",
+      "language": "en-gb",
+      "speed": 1.0
+    },
+    "christ": {
+      "voice_id": "am_michael",
+      "language": "en-us",
+      "speed": 0.85
+    },
+    "churchill": {
+      "voice_id": "bm_daniel",
+      "language": "en-gb",
+      "speed": 0.9
+    },
+    "curie": {
+      "voice_id": "bf_emma",
+      "language": "en-gb",
+      "speed": 0.95
+    },
+    "default": {
+      "voice_id": "bm_lewis",
+      "language": "en-gb",
+      "speed": 0.75
+    },
+    "douglass": {
+      "voice_id": "am_adam",
+      "language": "en-us",
+      "speed": 0.9
+    },
+    "elon": {
+      "voice_id": "am_liam",
+      "language": "en-us",
+      "speed": 1.0
+    },
+    "gandalf": {
+      "voice_id": "bm_lewis",
+      "language": "en-gb",
+      "speed": 0.75
+    },
+    "gandhi": {
+      "voice_id": "bm_george",
+      "language": "en-gb",
+      "speed": 0.85
+    },
+    "lincoln": {
+      "voice_id": "am_adam",
+      "language": "en-us",
+      "speed": 0.85
+    },
+    "lovelace": {
+      "voice_id": "bf_isabella",
+      "language": "en-gb",
+      "speed": 0.95
+    },
+    "machiavelli": {
+      "voice_id": "bm_george",
+      "language": "en-gb",
+      "speed": 0.9
+    },
+    "malala": {
+      "voice_id": "af_heart",
+      "language": "en-us",
+      "speed": 1.0
+    },
+    "mlk": {
+      "voice_id": "am_michael",
+      "language": "en-us",
+      "speed": 0.9
+    },
+    "moses": {
+      "voice_id": "am_onyx",
+      "language": "en-us",
+      "speed": 0.8
+    },
+    "napoleon": {
+      "voice_id": "bm_daniel",
+      "language": "en-gb",
+      "speed": 0.95
+    },
+    "noah": {
+      "voice_id": "am_santa",
+      "language": "en-us",
+      "speed": 0.8
+    },
+    "paul": {
+      "voice_id": "am_echo",
+      "language": "en-us",
+      "speed": 0.9
+    },
+    "socrates": {
+      "voice_id": "bm_lewis",
+      "language": "en-gb",
+      "speed": 0.85
+    },
+    "suntzu": {
+      "voice_id": "am_onyx",
+      "language": "en-us",
+      "speed": 0.85
+    }
+  },
+  "notes": {
+    "provisional": true,
+    "default_and_gandalf": "Preserved baseline",
+    "other_voices": "Pending owner audition"
+  }
+}

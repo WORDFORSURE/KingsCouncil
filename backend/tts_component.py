@@ -1,3 +1,6 @@
+import json
+import math
+import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 from pathlib import Path
@@ -9,6 +12,28 @@ class KokoroSynthesizer:
     def __init__(self): 
         self._initialized=False
         self.synthesizer=None
+        self._profiles=None
+
+    def load_profiles(self):
+        # Called under the server TTS lock; validate before caching.
+        if self._profiles is not None:
+            return self._profiles
+        profiles = json.loads(Path('backend/voice_profiles.json').read_text(encoding='utf-8-sig'))['profiles']
+        registry = json.loads(Path('backend/counselors.json').read_text(encoding='utf-8-sig'))
+        expected = {entry['id'] for entry in registry} | {'default'}
+        if set(profiles) != expected:
+            raise ValueError('Voice profile coverage does not match counselor registry')
+        with np.load(VOICES_PATH, allow_pickle=False) as archive:
+            voices = set(archive.files)
+        for key, profile in profiles.items():
+            voice, lang, speed = profile['voice_id'], profile['language'], profile['speed']
+            if (not isinstance(voice, str) or voice not in voices
+                or lang not in ('en-us', 'en-gb')
+                or isinstance(speed, bool) or not isinstance(speed, (int, float))
+                or not math.isfinite(speed) or not 0.5 <= speed <= 2.0):
+                raise ValueError(f'Invalid voice profile: {key}')
+        self._profiles = profiles
+        return profiles
 
     def initialize(self):
         if not self._initialized:
