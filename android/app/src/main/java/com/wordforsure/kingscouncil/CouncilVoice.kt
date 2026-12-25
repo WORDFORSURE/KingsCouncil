@@ -1,4 +1,4 @@
-﻿package com.wordforsure.kingscouncil
+package com.wordforsure.kingscouncil
 
 import android.speech.tts.TextToSpeech
 import android.speech.tts.Voice

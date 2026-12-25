@@ -5,7 +5,6 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognizerIntent
-import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -22,7 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
+import com.wordforsure.kingscouncil.audio.KokoroPlaybackManager
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -52,24 +52,29 @@ fun CouncilScreen() {
     var bridgeMode by remember { mutableStateOf(false) }
     var useWeb by remember { mutableStateOf(false) }
     var autoSpeak by remember { mutableStateOf(false) }
-    var ttsReady by remember { mutableStateOf(false) }
     var plea by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }
     var statusMsg by remember { mutableStateOf("Tap Sync to connect") }
     val transcript = remember { mutableStateListOf<CouncilTurn>() }
 
-    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
-    DisposableEffect(context) {
-        var engine: TextToSpeech? = null
-        engine = TextToSpeech(context) { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                engine?.language = Locale.US
-                tts = engine
-                ttsReady = true
-            }
+    val player = remember { KokoroPlaybackManager(context.applicationContext.cacheDir) }
+    var playbackJob by remember { mutableStateOf<Job?>(null) }
+    fun stopPlayback() { playbackJob?.cancel(); playbackJob = null }
+    fun playTurns(turns: List<CouncilTurn>) {
+        stopPlayback()
+        val url = serverUrl.trim()
+        playbackJob = scope.launch {
+            try {
+                for (turn in turns) {
+                    statusMsg = "Speaking: ${turn.speaker}"
+                    player.speak(url, turn.reply)
+                }
+                statusMsg = "Playback complete"
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) { statusMsg = "Audio error: ${e.message}" }
         }
-        onDispose { engine.stop(); engine.shutdown() }
     }
+    DisposableEffect(player) { onDispose { playbackJob?.cancel() } }
 
     val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
         if (res.resultCode == Activity.RESULT_OK) {
@@ -153,12 +158,12 @@ fun CouncilScreen() {
                 selected = autoSpeak,
                 onClick = {
                     autoSpeak = !autoSpeak
-                    if (!autoSpeak) tts?.stop()
-                    else if (ttsReady) transcript.lastOrNull()?.let { speakTurn(tts, it.speaker, it.reply, flush = true) }
+                    if (!autoSpeak) stopPlayback()
+                    else transcript.lastOrNull()?.let { playTurns(listOf(it)) }
                 },
                 label = { Text(if (autoSpeak) "Voice: On" else "Voice: Off") }
             )
-            AssistChip(onClick = { tts?.stop() }, label = { Text("Stop") })
+            AssistChip(onClick = { stopPlayback() }, label = { Text("Stop") })
             val chiefLabel = roster.find { it.id == chiefId }?.name ?: chiefId.ifEmpty { "None" }
             FilterChip(selected = chiefId.isNotEmpty(), onClick = { showChiefDialog = true }, label = { Text("Chief: $chiefLabel") })
         }
@@ -166,7 +171,7 @@ fun CouncilScreen() {
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(transcript) { turn ->
                 Card(
-                    modifier = Modifier.fillMaxWidth().clickable { speakTurn(tts, turn.speaker, turn.reply, flush = true) },
+                    modifier = Modifier.fillMaxWidth().clickable { playTurns(listOf(turn)) },
                     colors = CardDefaults.cardColors(containerColor = if (turn.isChief) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant)
                 ) {
                     Column(Modifier.padding(12.dp)) {
@@ -184,13 +189,13 @@ fun CouncilScreen() {
             Button(
                 enabled = !loading && plea.isNotBlank() && selectedSeats.isNotEmpty(),
                 onClick = {
-                    val q = plea.trim(); plea = ""; loading = true; tts?.stop()
+                    val q = plea.trim(); plea = ""; loading = true; stopPlayback()
                     transcript.add(CouncilTurn("Scotty", q))
                     scope.launch {
                         runCatching { CouncilApi.askCouncil(serverUrl.trim(), q, selectedSeats.toList(), chiefId, useWeb, "android-1") }
                             .onSuccess { turns ->
                                 transcript.addAll(turns)
-                                if (autoSpeak && ttsReady) turns.forEachIndexed { idx, t -> speakTurn(tts, t.speaker, t.reply, flush = idx == 0) }
+                                if (autoSpeak) playTurns(turns)
                             }
                             .onFailure { err -> transcript.add(CouncilTurn("System Error", err.message ?: "Failed")) }
                         loading = false
