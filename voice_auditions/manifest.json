@@ -1,0 +1,674 @@
+[
+  {
+    "voice_id": "af_alloy",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_alloy_0.75.wav",
+    "duration_sec": 11.136
+  },
+  {
+    "voice_id": "af_alloy",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_alloy_0.90.wav",
+    "duration_sec": 8.725
+  },
+  {
+    "voice_id": "af_alloy",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_alloy_1.00.wav",
+    "duration_sec": 8.171
+  },
+  {
+    "voice_id": "af_aoede",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_aoede_0.75.wav",
+    "duration_sec": 11.541
+  },
+  {
+    "voice_id": "af_aoede",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_aoede_0.90.wav",
+    "duration_sec": 8.853
+  },
+  {
+    "voice_id": "af_aoede",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_aoede_1.00.wav",
+    "duration_sec": 8.469
+  },
+  {
+    "voice_id": "af_bella",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_bella_0.75.wav",
+    "duration_sec": 11.541
+  },
+  {
+    "voice_id": "af_bella",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_bella_0.90.wav",
+    "duration_sec": 9.237
+  },
+  {
+    "voice_id": "af_bella",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_bella_1.00.wav",
+    "duration_sec": 8.64
+  },
+  {
+    "voice_id": "af_heart",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_heart_0.75.wav",
+    "duration_sec": 11.413
+  },
+  {
+    "voice_id": "af_heart",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_heart_0.90.wav",
+    "duration_sec": 8.875
+  },
+  {
+    "voice_id": "af_heart",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_heart_1.00.wav",
+    "duration_sec": 8.363
+  },
+  {
+    "voice_id": "af_jessica",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_jessica_0.75.wav",
+    "duration_sec": 10.368
+  },
+  {
+    "voice_id": "af_jessica",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_jessica_0.90.wav",
+    "duration_sec": 8.085
+  },
+  {
+    "voice_id": "af_jessica",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_jessica_1.00.wav",
+    "duration_sec": 7.488
+  },
+  {
+    "voice_id": "af_kore",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_kore_0.75.wav",
+    "duration_sec": 12.395
+  },
+  {
+    "voice_id": "af_kore",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_kore_0.90.wav",
+    "duration_sec": 9.728
+  },
+  {
+    "voice_id": "af_kore",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_kore_1.00.wav",
+    "duration_sec": 9.152
+  },
+  {
+    "voice_id": "af_nicole",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_nicole_0.75.wav",
+    "duration_sec": 17.813
+  },
+  {
+    "voice_id": "af_nicole",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_nicole_0.90.wav",
+    "duration_sec": 14.272
+  },
+  {
+    "voice_id": "af_nicole",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_nicole_1.00.wav",
+    "duration_sec": 13.099
+  },
+  {
+    "voice_id": "af_nova",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_nova_0.75.wav",
+    "duration_sec": 10.923
+  },
+  {
+    "voice_id": "af_nova",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_nova_0.90.wav",
+    "duration_sec": 8.512
+  },
+  {
+    "voice_id": "af_nova",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_nova_1.00.wav",
+    "duration_sec": 7.979
+  },
+  {
+    "voice_id": "af_river",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_river_0.75.wav",
+    "duration_sec": 9.856
+  },
+  {
+    "voice_id": "af_river",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_river_0.90.wav",
+    "duration_sec": 7.701
+  },
+  {
+    "voice_id": "af_river",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_river_1.00.wav",
+    "duration_sec": 7.019
+  },
+  {
+    "voice_id": "af_sarah",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_sarah_0.75.wav",
+    "duration_sec": 11.136
+  },
+  {
+    "voice_id": "af_sarah",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_sarah_0.90.wav",
+    "duration_sec": 8.768
+  },
+  {
+    "voice_id": "af_sarah",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_sarah_1.00.wav",
+    "duration_sec": 8.235
+  },
+  {
+    "voice_id": "af_sky",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.75,
+    "filename": "samples/af_sky_0.75.wav",
+    "duration_sec": 11.136
+  },
+  {
+    "voice_id": "af_sky",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 0.9,
+    "filename": "samples/af_sky_0.90.wav",
+    "duration_sec": 8.853
+  },
+  {
+    "voice_id": "af_sky",
+    "language": "en-us",
+    "category": "American Female",
+    "speed": 1.0,
+    "filename": "samples/af_sky_1.00.wav",
+    "duration_sec": 8.277
+  },
+  {
+    "voice_id": "am_adam",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_adam_0.75.wav",
+    "duration_sec": 10.859
+  },
+  {
+    "voice_id": "am_adam",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_adam_0.90.wav",
+    "duration_sec": 8.427
+  },
+  {
+    "voice_id": "am_adam",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_adam_1.00.wav",
+    "duration_sec": 7.915
+  },
+  {
+    "voice_id": "am_echo",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_echo_0.75.wav",
+    "duration_sec": 10.816
+  },
+  {
+    "voice_id": "am_echo",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_echo_0.90.wav",
+    "duration_sec": 8.512
+  },
+  {
+    "voice_id": "am_echo",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_echo_1.00.wav",
+    "duration_sec": 7.979
+  },
+  {
+    "voice_id": "am_eric",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_eric_0.75.wav",
+    "duration_sec": 10.219
+  },
+  {
+    "voice_id": "am_eric",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_eric_0.90.wav",
+    "duration_sec": 7.915
+  },
+  {
+    "voice_id": "am_eric",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_eric_1.00.wav",
+    "duration_sec": 7.424
+  },
+  {
+    "voice_id": "am_fenrir",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_fenrir_0.75.wav",
+    "duration_sec": 11.627
+  },
+  {
+    "voice_id": "am_fenrir",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_fenrir_0.90.wav",
+    "duration_sec": 8.939
+  },
+  {
+    "voice_id": "am_fenrir",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_fenrir_1.00.wav",
+    "duration_sec": 8.469
+  },
+  {
+    "voice_id": "am_liam",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_liam_0.75.wav",
+    "duration_sec": 10.389
+  },
+  {
+    "voice_id": "am_liam",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_liam_0.90.wav",
+    "duration_sec": 8.064
+  },
+  {
+    "voice_id": "am_liam",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_liam_1.00.wav",
+    "duration_sec": 7.424
+  },
+  {
+    "voice_id": "am_michael",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_michael_0.75.wav",
+    "duration_sec": 12.501
+  },
+  {
+    "voice_id": "am_michael",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_michael_0.90.wav",
+    "duration_sec": 9.771
+  },
+  {
+    "voice_id": "am_michael",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_michael_1.00.wav",
+    "duration_sec": 9.045
+  },
+  {
+    "voice_id": "am_onyx",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_onyx_0.75.wav",
+    "duration_sec": 11.029
+  },
+  {
+    "voice_id": "am_onyx",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_onyx_0.90.wav",
+    "duration_sec": 8.64
+  },
+  {
+    "voice_id": "am_onyx",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_onyx_1.00.wav",
+    "duration_sec": 8.107
+  },
+  {
+    "voice_id": "am_puck",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_puck_0.75.wav",
+    "duration_sec": 11.947
+  },
+  {
+    "voice_id": "am_puck",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_puck_0.90.wav",
+    "duration_sec": 9.408
+  },
+  {
+    "voice_id": "am_puck",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_puck_1.00.wav",
+    "duration_sec": 8.832
+  },
+  {
+    "voice_id": "am_santa",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.75,
+    "filename": "samples/am_santa_0.75.wav",
+    "duration_sec": 11.776
+  },
+  {
+    "voice_id": "am_santa",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 0.9,
+    "filename": "samples/am_santa_0.90.wav",
+    "duration_sec": 9.365
+  },
+  {
+    "voice_id": "am_santa",
+    "language": "en-us",
+    "category": "American Male",
+    "speed": 1.0,
+    "filename": "samples/am_santa_1.00.wav",
+    "duration_sec": 8.64
+  },
+  {
+    "voice_id": "bf_alice",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.75,
+    "filename": "samples/bf_alice_0.75.wav",
+    "duration_sec": 11.072
+  },
+  {
+    "voice_id": "bf_alice",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.9,
+    "filename": "samples/bf_alice_0.90.wav",
+    "duration_sec": 8.555
+  },
+  {
+    "voice_id": "bf_alice",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 1.0,
+    "filename": "samples/bf_alice_1.00.wav",
+    "duration_sec": 8.021
+  },
+  {
+    "voice_id": "bf_emma",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.75,
+    "filename": "samples/bf_emma_0.75.wav",
+    "duration_sec": 10.517
+  },
+  {
+    "voice_id": "bf_emma",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.9,
+    "filename": "samples/bf_emma_0.90.wav",
+    "duration_sec": 8.107
+  },
+  {
+    "voice_id": "bf_emma",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 1.0,
+    "filename": "samples/bf_emma_1.00.wav",
+    "duration_sec": 7.531
+  },
+  {
+    "voice_id": "bf_isabella",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.75,
+    "filename": "samples/bf_isabella_0.75.wav",
+    "duration_sec": 10.432
+  },
+  {
+    "voice_id": "bf_isabella",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.9,
+    "filename": "samples/bf_isabella_0.90.wav",
+    "duration_sec": 8.021
+  },
+  {
+    "voice_id": "bf_isabella",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 1.0,
+    "filename": "samples/bf_isabella_1.00.wav",
+    "duration_sec": 7.595
+  },
+  {
+    "voice_id": "bf_lily",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.75,
+    "filename": "samples/bf_lily_0.75.wav",
+    "duration_sec": 10.944
+  },
+  {
+    "voice_id": "bf_lily",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 0.9,
+    "filename": "samples/bf_lily_0.90.wav",
+    "duration_sec": 8.491
+  },
+  {
+    "voice_id": "bf_lily",
+    "language": "en-gb",
+    "category": "British Female",
+    "speed": 1.0,
+    "filename": "samples/bf_lily_1.00.wav",
+    "duration_sec": 8.021
+  },
+  {
+    "voice_id": "bm_daniel",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.75,
+    "filename": "samples/bm_daniel_0.75.wav",
+    "duration_sec": 10.432
+  },
+  {
+    "voice_id": "bm_daniel",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.9,
+    "filename": "samples/bm_daniel_0.90.wav",
+    "duration_sec": 8.128
+  },
+  {
+    "voice_id": "bm_daniel",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 1.0,
+    "filename": "samples/bm_daniel_1.00.wav",
+    "duration_sec": 7.616
+  },
+  {
+    "voice_id": "bm_fable",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.75,
+    "filename": "samples/bm_fable_0.75.wav",
+    "duration_sec": 10.88
+  },
+  {
+    "voice_id": "bm_fable",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.9,
+    "filename": "samples/bm_fable_0.90.wav",
+    "duration_sec": 8.491
+  },
+  {
+    "voice_id": "bm_fable",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 1.0,
+    "filename": "samples/bm_fable_1.00.wav",
+    "duration_sec": 7.979
+  },
+  {
+    "voice_id": "bm_george",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.75,
+    "filename": "samples/bm_george_0.75.wav",
+    "duration_sec": 12.373
+  },
+  {
+    "voice_id": "bm_george",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.9,
+    "filename": "samples/bm_george_0.90.wav",
+    "duration_sec": 9.493
+  },
+  {
+    "voice_id": "bm_george",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 1.0,
+    "filename": "samples/bm_george_1.00.wav",
+    "duration_sec": 9.003
+  },
+  {
+    "voice_id": "bm_lewis",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.75,
+    "filename": "samples/bm_lewis_0.75.wav",
+    "duration_sec": 11.733
+  },
+  {
+    "voice_id": "bm_lewis",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 0.9,
+    "filename": "samples/bm_lewis_0.90.wav",
+    "duration_sec": 9.109
+  },
+  {
+    "voice_id": "bm_lewis",
+    "language": "en-gb",
+    "category": "British Male",
+    "speed": 1.0,
+    "filename": "samples/bm_lewis_1.00.wav",
+    "duration_sec": 8.555
+  }
+]

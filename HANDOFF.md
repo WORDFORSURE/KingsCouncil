@@ -156,3 +156,10 @@ Assignment 003 Complete - Debug Build Functional
 1. Verify temporary backend shutdown
 2. Review and commit verified Kotlin changes
 3. Obtain owner approval for further development
+---
+Assignment 004-D Checkpoint (2026-12-25)
+Git Branch: main | HEAD: bb02bf0 Integrate counselor-specific Android voice playback
+
+Verified: Casting Chamber v3.1 local port 8082, 54 voices + 84 prerecorded WAV samples. Owner verified all manifest/ filesystem counts = 84. Custom dialogue synthesis, regional/gender filters, alignment controls, replacement confirmation operational. Existing counselor selections preserved. Pitch processing experimental (artifacts) - neutral pitch recommended. Regional/emotional delivery deferred. Production profiles unchanged.
+
+Next: Atomic Templar development docket.
