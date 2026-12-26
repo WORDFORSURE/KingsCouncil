@@ -61,13 +61,15 @@ fun CouncilScreen() {
     var playbackJob by remember { mutableStateOf<Job?>(null) }
     fun stopPlayback() { playbackJob?.cancel(); playbackJob = null }
     fun playTurns(turns: List<CouncilTurn>) {
+        val playable = turns.filter { !it.speakerId.isNullOrBlank() }
+        if (playable.isEmpty()) return
         stopPlayback()
         val url = serverUrl.trim()
         playbackJob = scope.launch {
             try {
-                for (turn in turns) {
+                for (turn in playable) {
                     statusMsg = "Speaking: ${turn.speaker}"
-                    player.speak(url, turn.reply)
+                    player.speak(url, turn.reply, turn.speakerId)
                 }
                 statusMsg = "Playback complete"
             } catch (e: CancellationException) { throw e }
@@ -171,7 +173,7 @@ fun CouncilScreen() {
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(transcript) { turn ->
                 Card(
-                    modifier = Modifier.fillMaxWidth().clickable { playTurns(listOf(turn)) },
+                    modifier = Modifier.fillMaxWidth().clickable(enabled = !turn.speakerId.isNullOrBlank()) { playTurns(listOf(turn)) },
                     colors = CardDefaults.cardColors(containerColor = if (turn.isChief) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant)
                 ) {
                     Column(Modifier.padding(12.dp)) {

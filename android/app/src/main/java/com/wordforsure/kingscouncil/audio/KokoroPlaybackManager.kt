@@ -11,7 +11,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 class KokoroPlaybackManager(private val cacheDir: File) {
-    suspend fun speak(baseUrl: String, text: String) {
+    suspend fun speak(baseUrl: String, text: String, counselorId: String? = null) {
         if (text.isBlank()) return
         val file = File.createTempFile("kokoro-", ".wav", cacheDir)
         try {
@@ -23,7 +23,9 @@ class KokoroPlaybackManager(private val cacheDir: File) {
                     conn.connectTimeout = 10000
                     conn.readTimeout = 180000
                     conn.setRequestProperty("Content-Type", "application/json")
-                    val body = JSONObject().put("text", text).toString().toByteArray(Charsets.UTF_8)
+                    val payload = JSONObject().put("text", text)
+                    if (counselorId != null) payload.put("counselor_id", counselorId)
+                    val body = payload.toString().toByteArray(Charsets.UTF_8)
                     conn.outputStream.use { it.write(body) }
                     check(conn.responseCode == 200) { "TTS HTTP ${conn.responseCode}" }
                     conn.inputStream.use { input -> file.outputStream().use { input.copyTo(it) } }

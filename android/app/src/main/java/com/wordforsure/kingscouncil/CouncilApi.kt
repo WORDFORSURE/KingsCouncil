@@ -17,7 +17,8 @@ data class Counselor(
 data class CouncilTurn(
     val speaker: String,
     val reply: String,
-    val isChief: Boolean = false
+    val isChief: Boolean = false,
+    val speakerId: String? = null
 )
 
 object CouncilApi {
@@ -56,11 +57,11 @@ object CouncilApi {
         val arr = res.getJSONArray("responses")
         for (i in 0 until arr.length()) {
             val item = arr.getJSONObject(i)
-            out.add(CouncilTurn(item.getString("name"), item.getString("reply")))
+            out.add(CouncilTurn(item.getString("name"), item.getString("reply"), speakerId = item.getString("id")))
         }
         if (!res.isNull("chief_of_staff")) {
             val chief = res.getJSONObject("chief_of_staff")
-            out.add(CouncilTurn(chief.getString("name"), chief.getString("reply"), isChief = true))
+            out.add(CouncilTurn(chief.getString("name"), chief.getString("reply"), isChief = true, speakerId = chief.getString("id")))
         }
         out
     }

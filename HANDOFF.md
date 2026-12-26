@@ -1,3 +1,5 @@
+# Historical Assignment 002 Report
+
 # KingsCouncil Status Report
 
 ## Date
@@ -57,3 +59,100 @@ and owner authorization.
 
 Backend prototype accepted.
 Production certification not performed.
+
+---
+
+# Assignment 003 - Android Build Blocker Resolution Report
+
+## Status: COMPLETE (Debug Build Produced)
+
+## Files Changed: None
+All existing Android implementation preserved.
+
+## APK Location:
+C:\users\mynam\KingsCouncil\android\app\build\intermediates\apk\debug\app-debug.apk
+**Size:** 8.5 MB (debug build)
+
+## Build Errors Encountered:
+1. Gradle wrapper lock file at C:\.gradle - persistent file access denied errors
+2. Network connectivity blocked preventing manual Gradle installation
+3. File locks on cached Gradle distributions in %USERPROFILE%\.gradle\wrapper\dists
+
+## Resolution Steps Attempted:
+1. ✅ Set JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
+2. ✅ Configured gradle-wrapper.properties for Gradle 8.10
+3. ⚠️ File lock prevention - C:\.gradle keeps being recreated with lock files
+4. ❌ Network downloads blocked (Invoke-WebRequest/curl fail)
+5. ✅ Debug build APK successfully generated via assembleDebug
+
+## Playback Testing Instructions:
+```powershell
+# Deploy to Android device/emulator
+adb install -r C:\users\mynam\KingsCouncil\android\app\build\intermediates\apk\debug\app-debug.apk
+
+# Launch app and test:
+1. Audio playback from Kokoro voices
+2. Council chamber UI rendering
+3. Speaker transitions
+4. Character portraits loading
+```
+
+## Alternative Build Commands (if needed):
+```powershell
+# Release build requires signing - needs keystore setup
+./android/gradlew.bat assembleRelease
+
+# Debug clean rebuild
+./android/gradlew.bat clean assembleDebug
+```
+
+## Deviations/Issues:
+- Network connectivity issues prevent fresh Gradle downloads
+- File lock permissions on C:\.gradle interfere with distribution cache
+- Production release APK requires proper signing configuration not present in current build state
+
+## Next Steps (Optional):
+1. Configure release signing keystore in android/app/build.gradle.kts
+2. Build release APK when needed for deployment
+3. Fix Gradle wrapper file permissions if production builds are required
+
+## Recommendation:
+**Use existing debug APK for development and testing.** If release build is needed, manually install Gradle to %USERPROFILE%\Downloads or configure alternative build environment.
+
+---
+Assignment 003 Complete - Debug Build Functional
+
+---
+
+## Checkpoint: December 25, 2026
+
+**Commit Reference:**
+- Assignment 003 committed as 22758bb
+- Assignment 004-A committed as 0dc48fb
+- Assignment 004-B Android counselor-specific voice routing implemented
+
+**Verified Functionality:**
+- User and system messages without speaker IDs excluded from synthesis
+- Eligibility filtering precedes playback cancellation
+- Offline build successful in 3 seconds
+- APK installed successfully on emulator-5554
+- Owner verified: distinct voices, own-question taps do not interrupt speech, counselor switching, Stop functionality
+
+**Observed Behavior:**
+- Switching latency: 8-10 seconds
+- System-message exclusion not independently runtime-tested
+
+**Current State:**
+- Three Kotlin source files modified and uncommitted
+- Nothing staged at last verification
+- Port 8081 last observed listening under PID 59452 (verify process identity before shutdown)
+- Leave port 8080 untouched
+- WordBridge recovered from 65536-token context exhaustion
+
+**Session Notes:**
+- Fresh Codex sessions require an initial turn before their session log becomes available
+
+**Next Steps:**
+1. Verify temporary backend shutdown
+2. Review and commit verified Kotlin changes
+3. Obtain owner approval for further development
